@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.1.0]
+
+### Added
+- **New redirect APMs** — EPS, Alma, Benefit, Multibanco, Przelewy24 (P24), and QPay are selectable as payment methods on the Flow component
+- **Delete saved card** — new "Allow remove saved card" toggle in Stored Card settings, wiring `StoredCardConfiguration.allowRemoveInstrument`
+
+### Changed
+- Bumped `checkout-android-components` to `3.1.0`
+- Added the currencies (`BHD`, `PLN`, `QAR`) and countries (`AT`, `FR`, `BH`, `PT`, `PL`, `QA`) the new APMs require
+
+## [3.0.0]
+
+### Added
+- **Merchant-specific subdomain (MSSD) routing** — the mandatory `baseUrlPrefix` is now passed to `CheckoutComponentConfiguration`, derived from the configured client id, and applied to the create/submit payment-session host
+- **Risk data in tokenization** — new "Include Risk data in tokenization" toggle in Advanced settings, wiring `ComponentOption.includeRiskDataInTokenization`; the device session id is surfaced in the tokenization result
+
+### Changed
+- Bumped `checkout-android-components` to `3.0.0`
+- Country names now follow the configured SDK locale across Address, Card, Remember Me, and APMs
+
 ## [2.0.0] - 2026-06-08
 
 ### Added

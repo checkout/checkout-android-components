@@ -126,12 +126,18 @@ sdk.dir=/path/to/your/android/sdk
 sandbox.components.public_key=YOUR_SANDBOX_PUBLIC_KEY
 sandbox.components.secret_key=YOUR_SANDBOX_SECRET_KEY
 sandbox.components.processing_channel_id=YOUR_SANDBOX_PROCESSING_CHANNEL_ID
+sandbox.components.client_id=YOUR_SANDBOX_CLIENT_ID
 
 # Production Environment
 production.components.public_key=YOUR_PRODUCTION_PUBLIC_KEY
 production.components.secret_key=YOUR_PRODUCTION_SECRET_KEY
 production.components.processing_channel_id=YOUR_PRODUCTION_PROCESSING_CHANNEL_ID
+production.components.client_id=YOUR_PRODUCTION_CLIENT_ID
 ```
+
+> **Note:** `client_id` is required from `checkout-android-components` `3.0.0`. The sample derives the
+> SDK's mandatory merchant-specific subdomain (MSSD) `baseUrlPrefix` from it. Without it, component
+> initialization fails with a configuration error.
 
 ### Step 3: Verify Android SDK
 
@@ -424,10 +430,12 @@ echo "sdk.dir=$(dirname $(dirname $(which adb)))" > local.properties
 sandbox.components.public_key=your_key_here
 sandbox.components.secret_key=your_key_here
 sandbox.components.processing_channel_id=your_key_here
+sandbox.components.client_id=your_client_id_here
 
 production.components.public_key=your_key_here
 production.components.secret_key=your_key_here
 production.components.processing_channel_id=your_key_here
+production.components.client_id=your_client_id_here
 ```
 
 #### Issue: "Gradle sync failed"

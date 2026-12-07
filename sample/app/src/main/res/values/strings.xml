@@ -42,6 +42,7 @@
     <string name="label_show_handle_tap">Show validate payment</string>
     <string name="label_custom_button_type">Custom button type:</string>
     <string name="label_address_config">Address Config:</string>
+    <string name="label_include_risk_data_in_tokenization">Include Risk data in tokenization</string>
     <string name="term_condition_text">Please accept terms and conditions</string>
 
     <!-- RememberMe Settings Section -->
@@ -57,6 +58,7 @@
     <string name="label_stored_card_customer_id">Customer ID</string>
     <string name="label_stored_card_display_mode">Display mode:</string>
     <string name="label_stored_card_capture_cvv">Capture card CVV</string>
+    <string name="label_stored_card_allow_remove_instrument">Allow remove saved card</string>
     <string name="label_stored_card_accepted_schemes">Stored Card accepted card schemes</string>
     <string name="label_stored_card_accepted_types">Stored Card accepted card types</string>
 

@@ -38,6 +38,13 @@ android {
                 // Default to empty string if the property is not set
                 getOrDefault("sandbox.components.processing_channel_id", "\"\"").toString(),
             )
+            buildConfigField(
+                "String",
+                "SANDBOX_CLIENT_ID",
+                // Used to derive the merchant-specific subdomain (MSSD) prefix required by the SDK.
+                // Default to empty string if the property is not set
+                getOrDefault("sandbox.components.client_id", "\"\"").toString(),
+            )
 
             buildConfigField(
                 "String",
@@ -55,6 +62,13 @@ android {
                 "PRODUCTION_PROCESSING_CHANNEL_ID",
                 // Default to empty string if the property is not set
                 getOrDefault("production.components.processing_channel_id", "\"\"").toString(),
+            )
+            buildConfigField(
+                "String",
+                "PRODUCTION_CLIENT_ID",
+                // Used to derive the merchant-specific subdomain (MSSD) prefix required by the SDK.
+                // Default to empty string if the property is not set
+                getOrDefault("production.components.client_id", "\"\"").toString(),
             )
         }
     }

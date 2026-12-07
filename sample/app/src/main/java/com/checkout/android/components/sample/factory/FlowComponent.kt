@@ -6,6 +6,7 @@ import com.checkout.android.components.sample.core.model.Address
 import com.checkout.android.components.sample.core.model.AddressAndPhoneNumber
 import com.checkout.android.components.sample.core.model.Customer
 import com.checkout.android.components.sample.core.model.Phone
+import com.checkout.android.components.sample.core.network.extension.toMssdPrefix
 import com.checkout.android.components.sample.core.network.model.session.PaymentMethodConfiguration
 import com.checkout.android.components.sample.core.network.model.session.PaymentSessions
 import com.checkout.android.components.sample.core.network.model.session.StoredCardConfiguration
@@ -81,6 +82,8 @@ class FlowComponent @Inject constructor(
       Environment.PRODUCTION -> BuildConfig.PRODUCTION_PROCESSING_CHANNEL_ID.ifEmpty { null }
     }
 
+    val baseUrlPrefix = resolveBaseUrlPrefix(settings.environment)
+
     val paymentSession = PaymentSessions(
       enabledPaymentMethods = enablePaymentMethod(settings, storedCardSettings),
       processingChannelId = processingChannelId,
@@ -95,6 +98,7 @@ class FlowComponent @Inject constructor(
     val response = repository.createPaymentSession(
       environment = settings.environment,
       paymentSessions = paymentSession,
+      baseUrlPrefix = baseUrlPrefix,
     ).also { paymentSessionId = it.id }
 
     val flowCoordinator = createGooglePlayFlowCoordinator(context, settings)?.let {
@@ -109,6 +113,7 @@ class FlowComponent @Inject constructor(
         response.id,
         response.secret,
       ),
+      baseUrlPrefix = baseUrlPrefix,
       flowCoordinators = flowCoordinator,
       locale = settings.locale,
       appearance = settings.appearance.toDesignTokens(),
@@ -251,6 +256,7 @@ class FlowComponent @Inject constructor(
         amount = amount,
       ),
       paymentSessionId = paymentSessionId,
+      baseUrlPrefix = resolveBaseUrlPrefix(settings.environment),
     )
 
     if (response.error != null) return ApiCallResult.Failure
@@ -277,6 +283,18 @@ class FlowComponent @Inject constructor(
     checkoutComponent = null
     paymentSessionId = null
   }
+
+  /**
+   * Resolves the merchant-specific subdomain (MSSD) prefix required by the SDK's [CheckoutComponentConfiguration].
+   *
+   * Derived here from the environment's client id for sample-app convenience. A real integration supplies the
+   * merchant's own prefix instead. The same value is also applied to the create/submit payment-session host so
+   * the session is created on the host the SDK routes to.
+   */
+  private fun resolveBaseUrlPrefix(environment: Environment): String = when (environment) {
+    Environment.SANDBOX -> BuildConfig.SANDBOX_CLIENT_ID
+    Environment.PRODUCTION -> BuildConfig.PRODUCTION_CLIENT_ID
+  }.toMssdPrefix()
 
   private fun createGooglePlayFlowCoordinator(
     context: Context,
