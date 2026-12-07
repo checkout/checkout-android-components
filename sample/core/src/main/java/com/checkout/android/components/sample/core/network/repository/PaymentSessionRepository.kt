@@ -6,6 +6,7 @@ import com.checkout.android.components.sample.core.api.PaymentSessionApi
 import com.checkout.android.components.sample.core.model.PaymentSessionResult
 import com.checkout.android.components.sample.core.model.SubmitPaymentSessionResult
 import com.checkout.android.components.sample.core.network.extension.safeCall
+import com.checkout.android.components.sample.core.network.extension.withMssdPrefix
 import com.checkout.android.components.sample.core.network.model.ApiError
 import com.checkout.android.components.sample.core.network.model.ApiHttpError
 import com.checkout.android.components.sample.core.network.model.ApiSuccess
@@ -23,13 +24,16 @@ class PaymentSessionRepository @Inject constructor(
    *
    * @param environment The [Environment] to target (Sandbox or Production). Defaults to [Environment.SANDBOX].
    * @param paymentSessions The [PaymentSessions] configuration data required to initialize the session.
+   * @param baseUrlPrefix The merchant-specific subdomain (MSSD) prefix prepended to the request host so the
+   * session is created on the same host the SDK routes to. A blank value leaves the host unchanged.
    * @return A [PaymentSessionResult] containing the session ID and secret on success, or error details on failure.
    */
   suspend fun createPaymentSession(
     environment: Environment = Environment.SANDBOX,
     paymentSessions: PaymentSessions,
+    baseUrlPrefix: String = "",
   ): PaymentSessionResult {
-    val baseUrl = getPaymentSessionUrl(environment)
+    val baseUrl = getPaymentSessionUrl(environment).withMssdPrefix(baseUrlPrefix)
 
     val apiResult = safeCall {
       paymentSessionApi.postPaymentSession(
@@ -63,14 +67,17 @@ class PaymentSessionRepository @Inject constructor(
    * @param environment The [Environment] to target (defaults to [Environment.SANDBOX]).
    * @param submitPaymentSession The [SubmitPaymentSession] data containing payment details.
    * @param paymentSessionId The unique identifier of the payment session to submit.
+   * @param baseUrlPrefix The merchant-specific subdomain (MSSD) prefix prepended to the request host so the
+   * submission hits the same host the SDK routes to. A blank value leaves the host unchanged.
    * @return A [SubmitPaymentSessionResult] representing the success or failure of the operation.
    */
   suspend fun submitPaymentSession(
     environment: Environment = Environment.SANDBOX,
     submitPaymentSession: SubmitPaymentSession,
     paymentSessionId: String,
+    baseUrlPrefix: String = "",
   ): SubmitPaymentSessionResult {
-    val baseUrl = getSubmitPaymentSessionUrl(environment, paymentSessionId)
+    val baseUrl = getSubmitPaymentSessionUrl(environment, paymentSessionId).withMssdPrefix(baseUrlPrefix)
 
     val apiResult = safeCall {
       paymentSessionApi.postSubmitPaymentSession(

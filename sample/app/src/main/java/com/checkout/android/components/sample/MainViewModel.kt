@@ -111,6 +111,7 @@ class MainViewModel @Inject constructor(
           captureCardCvv = storedCardSettings.captureCardCvv,
           acceptedCardSchemes = storedCardSettings.acceptedCardSchemes,
           acceptedCardTypes = storedCardSettings.acceptedCardTypes,
+          allowRemoveInstrument = storedCardSettings.allowRemoveInstrument,
         )
       } else {
         null
@@ -130,6 +131,7 @@ class MainViewModel @Inject constructor(
         addressConfiguration = advancedSettings.addressConfiguration.configuration(),
         rememberMeConfiguration = rememberMeConfiguration,
         storedCardConfiguration = storedCardConfiguration,
+        includeRiskDataInTokenization = advancedSettings.includeRiskDataInTokenization,
       )
 
       val paymentMethodComponent = when (settingState.value.component) {
@@ -287,6 +289,8 @@ class MainViewModel @Inject constructor(
 
   private suspend fun onTokenize(tokenizeResult: TokenizationResult): CallbackResult {
     println("onTokenize: $tokenizeResult")
+    // Risk data is populated only when includeRiskDataInTokenization is enabled on the component options.
+    tokenizeResult.risk?.let { println("onTokenize risk device session id: ${it.deviceSessionId}") }
     _screenState.update { state ->
       state.runIfPaymentComponentScreenState {
         val advancedSettings = advancedSettings.value

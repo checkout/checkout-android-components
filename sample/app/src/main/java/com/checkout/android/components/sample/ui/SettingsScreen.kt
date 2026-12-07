@@ -386,6 +386,11 @@ fun AdvancedSettingsContent(
         stringResource(R.string.label_show_handle_tap),
         advancedSettings.showHandleTapConfiguration,
       ) { onUpdated(advancedSettings.copy(showHandleTapConfiguration = it)) }
+
+      SwitchRow(
+        stringResource(R.string.label_include_risk_data_in_tokenization),
+        advancedSettings.includeRiskDataInTokenization,
+      ) { onUpdated(advancedSettings.copy(includeRiskDataInTokenization = it)) }
     }
   }
 }
@@ -479,6 +484,11 @@ fun StoredCardSettingsContent(
         stringResource(R.string.label_stored_card_capture_cvv),
         storedCardSettings.captureCardCvv,
       ) { onUpdated(storedCardSettings.copy(captureCardCvv = it)) }
+
+      SwitchRow(
+        stringResource(R.string.label_stored_card_allow_remove_instrument),
+        storedCardSettings.allowRemoveInstrument,
+      ) { onUpdated(storedCardSettings.copy(allowRemoveInstrument = it)) }
 
       SecondaryExpandableRow(
         label = stringResource(R.string.label_stored_card_accepted_schemes),

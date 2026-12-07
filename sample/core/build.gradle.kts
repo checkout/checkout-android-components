@@ -22,6 +22,12 @@ android {
         Properties().apply {
             load(rootProject.file("local.properties").inputStream())
         }.run {
+            // Returns a quoted String literal for buildConfigField, tolerating property values that are
+            // already quoted. Needed because buildConfigField treats its value as literal source code, so
+            // an unquoted client id would otherwise be emitted as an undefined identifier.
+            fun quotedProperty(key: String): String =
+                "\"${getProperty(key, "").trim().removeSurrounding("\"")}\""
+
             buildConfigField(
                 "String",
                 "SANDBOX_PUBLIC_KEY",
@@ -37,6 +43,13 @@ android {
                 "SANDBOX_PROCESSING_CHANNEL_ID",
                 // Default to empty string if the property is not set
                 getOrDefault("sandbox.components.processing_channel_id", "\"\"").toString(),
+            )
+            buildConfigField(
+                "String",
+                "SANDBOX_CLIENT_ID",
+                // Used to derive the merchant-specific subdomain (MSSD) prefix required by the SDK.
+                // Quoted here so an unquoted property value still yields a valid String literal.
+                quotedProperty("sandbox.components.client_id"),
             )
 
             buildConfigField(
@@ -55,6 +68,13 @@ android {
                 "PRODUCTION_PROCESSING_CHANNEL_ID",
                 // Default to empty string if the property is not set
                 getOrDefault("production.components.processing_channel_id", "\"\"").toString(),
+            )
+            buildConfigField(
+                "String",
+                "PRODUCTION_CLIENT_ID",
+                // Used to derive the merchant-specific subdomain (MSSD) prefix required by the SDK.
+                // Quoted here so an unquoted property value still yields a valid String literal.
+                quotedProperty("production.components.client_id"),
             )
         }
     }

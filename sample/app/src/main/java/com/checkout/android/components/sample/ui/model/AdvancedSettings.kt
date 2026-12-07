@@ -24,6 +24,9 @@ import com.checkout.components.interfaces.model.CardholderNamePosition
  * @property customButtonType The [PaymentButtonAction] to be used for the custom button.
  * @property addressConfiguration The [SampleAddressConfiguration] to be used for address handling.
  * @property showHandleTapConfiguration Whether to show [com.checkout.android.components.sample.ui.components.TermsAndConditionsRow].
+ * @property includeRiskDataInTokenization Whether the card `onTokenized` result should include Risk data
+ * (the device session id). When enabled, tokenization waits for Risk data so it can be forwarded with a
+ * merchant-created payment.
  */
 @Stable
 data class AdvancedSettings(
@@ -42,4 +45,5 @@ data class AdvancedSettings(
   val customButtonType: PaymentButtonAction = PaymentButtonAction.PAYMENT,
   val addressConfiguration: SampleAddressConfiguration = SampleAddressConfiguration.Empty,
   val showHandleTapConfiguration: Boolean = false,
+  val includeRiskDataInTokenization: Boolean = false,
 )

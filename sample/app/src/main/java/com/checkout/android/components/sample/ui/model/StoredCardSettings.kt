@@ -17,6 +17,8 @@ import com.checkout.components.interfaces.model.StoredCardDisplayMode
  * @property captureCardCvv Whether the component should capture the CVV for stored card payments.
  * @property acceptedCardSchemes The list of [CardSchemeName]s accepted for stored card payments.
  * @property acceptedCardTypes The list of [CardTypeName]s accepted for stored card payments.
+ * @property allowRemoveInstrument Whether the customer can delete a saved card from the full list. Off by
+ * default, and never offered to a customer signed in to Remember Me.
  */
 @Stable
 data class StoredCardSettings(
@@ -26,6 +28,7 @@ data class StoredCardSettings(
   val captureCardCvv: Boolean = false,
   val acceptedCardSchemes: List<CardSchemeName> = CardSchemeList,
   val acceptedCardTypes: List<CardTypeName> = CardTypesList,
+  val allowRemoveInstrument: Boolean = false,
 ) {
   /**
    * Stored cards are enabled when a customer reference is present. The customer id is what the
