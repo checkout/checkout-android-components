@@ -11,7 +11,7 @@ import com.checkout.components.interfaces.localisation.Locale
 @Stable
 data class Settings(
   val component: Components = Components.Flow,
-  val paymentMethods: List<PaymentMethods> = listOf(PaymentMethods.Card, PaymentMethods.GooglePay),
+  val paymentMethods: List<PaymentMethods> = PaymentMethods.entries.toList(),
   val environment: Environment = Environment.SANDBOX,
   val appearance: Appearance = Appearance.Light,
   val locale: Locale = Locale.En,

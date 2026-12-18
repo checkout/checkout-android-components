@@ -7,14 +7,16 @@ package com.checkout.android.components.sample.ui.model
  * @property GooglePay Mobile payments through the Google Pay digital wallet.
  * @property Tabby Buy-now-pay-later APM via redirect flow.
  * @property Tamara Buy-now-pay-later APM via redirect flow.
- * @property Ideal iDEAL redirect APM. Requires an EUR + NL payment session to be offered.
- * @property Knet KNET redirect APM. Requires a KWD + KW payment session to be offered.
- * @property Eps EPS redirect APM. Requires an EUR + AT payment session to be offered.
- * @property Alma Alma redirect APM. Requires an EUR + FR payment session to be offered.
- * @property Benefit Benefit redirect APM. Requires a BHD + BH payment session to be offered.
- * @property Multibanco Multibanco redirect APM. Requires an EUR + PT payment session to be offered.
- * @property P24 Przelewy24 redirect APM. Requires a PLN + PL payment session to be offered.
- * @property QPay QPay redirect APM. Requires a QAR + QA payment session to be offered.
+ * @property Ideal iDEAL redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Knet KNET redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Eps EPS redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Alma Alma redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Benefit Benefit redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Multibanco Multibanco redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property P24 Przelewy24 redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property QPay QPay redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property MobilePay MobilePay redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Vipps Vipps redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
  */
 enum class PaymentMethods {
   Card,
@@ -29,4 +31,6 @@ enum class PaymentMethods {
   Multibanco,
   P24,
   QPay,
+  MobilePay,
+  Vipps,
 }
