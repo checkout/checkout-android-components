@@ -13,9 +13,9 @@ val PaymentMethodsList = PaymentMethods.entries.toList()
 
 val RegionPresetList = RegionPreset.entries.toList()
 
-val CurrencyList = listOf("GBP", "USD", "EUR", "SAR", "AED", "KWD", "SGD", "BHD", "PLN", "QAR", "DKK", "NOK")
+val CurrencyList = listOf("GBP", "USD", "EUR", "SAR", "AED", "KWD", "SGD", "BHD", "PLN", "QAR", "DKK", "NOK", "AUD")
 
-val BillingCountryList = listOf("GB", "US", "DE", "SA", "AE", "KW", "SG", "NL", "AT", "FR", "BH", "PT", "PL", "QA", "DK", "NO")
+val BillingCountryList = listOf("GB", "US", "DE", "SA", "AE", "KW", "SG", "NL", "AT", "FR", "BH", "PT", "PL", "QA", "DK", "NO", "AU")
 
 val EnvironmentList = Environment.entries.toList()
 
