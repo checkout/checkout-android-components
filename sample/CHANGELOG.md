@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.3.0]
+
+### Added
+- **New redirect APMs** — MobilePay and Vipps are selectable as payment methods on the Flow component
+
+### Changed
+- Bumped `checkout-android-components` to `3.3.0`
+- Added the currencies (`DKK`, `NOK`) and countries (`DK`, `NO`) the new APMs require
+- The Flow component now enables all payment methods by default
+
 ## [3.1.0]
 
 ### Added
