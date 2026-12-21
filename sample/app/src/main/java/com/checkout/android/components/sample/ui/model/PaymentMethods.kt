@@ -5,8 +5,8 @@ package com.checkout.android.components.sample.ui.model
  *
  * @property Card Standard credit or debit card payments.
  * @property GooglePay Mobile payments through the Google Pay digital wallet.
- * @property Tabby Buy-now-pay-later APM via redirect flow.
- * @property Tamara Buy-now-pay-later APM via redirect flow.
+ * @property Tabby Tabby buy-now-pay-later redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
+ * @property Tamara Tamara buy-now-pay-later redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
  * @property Ideal iDEAL redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
  * @property Knet KNET redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
  * @property Eps EPS redirect APM. Must be enabled on the processing channel of your Checkout.com account to process successfully.
